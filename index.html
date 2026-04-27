@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mensagens novas</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* VIDEO FULLSCREEN */
+.video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s ease;
+}
+
+#v2 {
+  opacity: 0;
+}
+
+/* DARK OVERLAY */
+.overlay-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(transparent, rgba(0,0,0,0.85));
+}
+
+/* TEXT AREA */
+.content {
+  position: absolute;
+  bottom: 90px;
+  width: 100%;
+  text-align: center;
+  padding: 0 20px;
+}
+
+h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+p {
+  color: #bbb;
+  font-size: 14px;
+}
+
+/* BUTTON */
+.btn {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ff2e2e;
+  border: none;
+  padding: 15px 30px;
+  font-size: 16px;
+  color: #fff;
+  border-radius: 30px;
+  cursor: pointer;
+  opacity: 0;
+  transition: 0.4s;
+}
+
+/* NOTIF */
+.notif {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(30,30,30,0.9);
+  padding: 10px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+  opacity: 0;
+  transition: 0.4s;
+}
+
+/* LOADING BAR */
+.bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: red;
+  width: 0%;
+}
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO 1 -->
+<video id="v1" class="video" autoplay muted playsinline loop>
+  <source src="VIDEO1.mp4" type="video/mp4">
+</video>
+
+<!-- VIDEO 2 -->
+<video id="v2" class="video" autoplay muted playsinline loop>
+  <source src="VIDEO2.mp4" type="video/mp4">
+</video>
+
+<div class="overlay-bg"></div>
+
+<div class="notif" id="notif">💬 alguém te enviou uma mensagem</div>
+
+<div class="content">
+  <h2>😳 alguém da sua cidade quer falar com você</h2>
+  <p>toque abaixo para ver</p>
+</div>
+
+<a href="https://cgfaibj.trfsm.com/p/wllsv">
+  <button class="btn" id="btn">ver agora 👀</button>
+</a>
+
+<div class="bar" id="bar"></div>
+
+<script>
+// notif
+setTimeout(()=>{
+  notif.style.opacity = 1;
+},1500);
+
+setTimeout(()=>{
+  notif.innerText = "💬 3 novas mensagens...";
+},3000);
+
+// swap video (fade)
+setTimeout(()=>{
+  v2.style.opacity = 1;
+},2500);
+
+// button muncul
+setTimeout(()=>{
+  btn.style.opacity = 1;
+},3500);
+
+// loading bar
+let width = 0;
+let bar = document.getElementById("bar");
+
+let load = setInterval(()=>{
+  width += 2;
+  bar.style.width = width + "%";
+
+  if(width >= 100){
+    clearInterval(load);
+    window.location.href = "https://cgfaibj.pixldatte.com/s/552d4299f889f?subsource=SUNGKEM";
+  }
+},100);
+</script>
+
+</body>
+</html>
